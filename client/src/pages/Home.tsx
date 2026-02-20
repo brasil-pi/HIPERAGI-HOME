@@ -22,11 +22,9 @@ import {
   Lock,
   MessageCircle,
   Menu,
-  Star,
 } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import useEmblaCarousel from "embla-carousel-react";
 
 /**
  * Design Philosophy: Premium Professional Tech
@@ -151,28 +149,6 @@ function MobileNav({ onWaitlist }: { onWaitlist: () => void }) {
   );
 }
 
-// Dados de depoimentos — placeholder para Romário preencher com dados reais
-const testimonials = [
-  {
-    name: "Mentora Pilar",
-    role: "Mentora de Carreira | 33k seguidores no Instagram",
-    photo: "",
-    quote:
-      "Agora consigo focar no que realmente importa: ensinar. O sistema cuida do resto.",
-    result: "15h economizadas por semana | 5x mais conteúdo produzido",
-    stars: 5,
-  },
-  // Adicionar depoimento real aqui — Romário, substituir este placeholder
-  {
-    name: "[Nome do Cliente]",
-    role: "[Cargo | Segmento]",
-    photo: "",
-    quote:
-      "[Depoimento real do cliente — resultado concreto que ele alcançou com a mentoria]",
-    result: "[Métrica concreta de resultado]",
-    stars: 5,
-  },
-];
 
 const faqItems = [
   {
@@ -211,7 +187,6 @@ const faqItems = [
 
 export default function Home() {
   const [showWaitlistForm, setShowWaitlistForm] = useState(false);
-  const [emblaRef] = useEmblaCarousel({ loop: true });
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -750,80 +725,126 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Prova Social — Depoimentos */}
+      {/* Prova Social — Cases Reais */}
       <section className="py-20 bg-gradient-to-b from-white to-blue-50">
         <div className="container">
           <FadeIn className="text-center mb-16">
             <h2 className="font-display text-4xl font-bold text-foreground mb-4">
-              Resultados Reais
+              Implementações Reais
             </h2>
-            <p className="text-lg text-muted-foreground">
-              Profissionais que implementaram o sistema
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              O método foi testado primeiro em mim. Depois nos clientes.
             </p>
           </FadeIn>
 
-          {/* Carrossel de depoimentos */}
-          <div className="overflow-hidden" ref={emblaRef}>
-            <div className="flex gap-6">
-              {testimonials.map((t, idx) => (
-                <div
-                  key={idx}
-                  className="flex-[0_0_100%] md:flex-[0_0_calc(50%-12px)] min-w-0"
-                >
-                  <Card className="p-8 border-2 border-primary/20 bg-gradient-to-br from-white to-primary/5 h-full">
-                    {/* Estrelas */}
-                    <div className="flex gap-1 mb-4">
-                      {Array.from({ length: t.stars }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-4 h-4 fill-accent text-accent"
-                        />
-                      ))}
-                    </div>
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
 
-                    {/* Quote */}
-                    <p className="text-lg text-foreground italic mb-6 leading-relaxed">
-                      "{t.quote}"
-                    </p>
-
-                    {/* Resultado */}
-                    <div className="bg-secondary/10 rounded-lg px-4 py-3 mb-6">
-                      <p className="text-sm font-semibold text-secondary">
-                        Resultado: {t.result}
-                      </p>
-                    </div>
-
-                    {/* Autor */}
-                    <div className="flex items-center gap-3">
-                      {t.photo ? (
-                        <img
-                          src={t.photo}
-                          alt={t.name}
-                          width={48}
-                          height={48}
-                          loading="lazy"
-                          className="w-12 h-12 rounded-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                          <span className="text-primary font-bold text-lg">
-                            {t.name[0]}
-                          </span>
-                        </div>
-                      )}
-                      <div>
-                        <div className="font-semibold text-foreground">
-                          {t.name}
-                        </div>
-                        <div className="text-sm text-muted-foreground">
-                          {t.role}
-                        </div>
-                      </div>
-                    </div>
-                  </Card>
+            {/* Case 1 — Romário */}
+            <FadeIn>
+              <Card className="p-8 border-2 border-primary/20 bg-gradient-to-br from-white to-primary/5 h-full flex flex-col">
+                <div className="flex items-center gap-4 mb-6">
+                  <img
+                    src="/images/romario-mentor.png"
+                    alt="Romário Santos"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    className="w-16 h-16 rounded-full object-cover object-top border-2 border-primary/20"
+                  />
+                  <div>
+                    <div className="font-bold text-foreground">Romário Santos</div>
+                    <div className="text-sm text-primary font-semibold">Criador do método HiperAGI</div>
+                  </div>
                 </div>
-              ))}
-            </div>
+
+                <div className="bg-primary/5 rounded-lg px-4 py-3 mb-6 border-l-4 border-primary">
+                  <p className="text-sm font-semibold text-primary">
+                    "Fui o primeiro a ser implementado. Só ensinei depois que funcionou em mim."
+                  </p>
+                </div>
+
+                <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
+                  Antes de aplicar em clientes, usei a IA para me entender melhor
+                  como profissional e tomador de decisões — e o resultado mudou
+                  completamente como opero.
+                </p>
+
+                <ul className="space-y-3 flex-1">
+                  {[
+                    "Mapeou pontos falhos de personalidade com IA (Big Five aplicado ao negócio)",
+                    "Identificou padrões de comportamento e axiomas de decisão recorrentes",
+                    "Criou seu próprio clone mental — projetos internos mapeados e organizados",
+                    "Construiu o sistema que virou a base do método HiperAGI",
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3 text-sm text-foreground">
+                      <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </FadeIn>
+
+            {/* Case 2 — Mentora Pilar */}
+            <FadeIn delay={0.1}>
+              <Card className="p-8 border-2 border-secondary/30 bg-gradient-to-br from-white to-secondary/5 h-full flex flex-col">
+                <div className="flex items-center gap-4 mb-6">
+                  {/* Romário: adicionar /images/pilar.jpg quando tiver a foto dela */}
+                  <img
+                    src="/images/pilar.jpg"
+                    alt="Mentora Pilar"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      target.style.display = "none";
+                      const fallback = target.nextElementSibling as HTMLElement;
+                      if (fallback) fallback.style.display = "flex";
+                    }}
+                    className="w-16 h-16 rounded-full object-cover border-2 border-secondary/20"
+                  />
+                  <div
+                    className="w-16 h-16 rounded-full bg-secondary/20 items-center justify-center flex-shrink-0 border-2 border-secondary/20"
+                    style={{ display: "none" }}
+                  >
+                    <span className="text-secondary font-bold text-xl">P</span>
+                  </div>
+                  <div>
+                    <div className="font-bold text-foreground">Mentora Pilar</div>
+                    <div className="text-sm text-secondary font-semibold">Coach | 33k seguidores no Instagram</div>
+                  </div>
+                </div>
+
+                <div className="bg-secondary/10 rounded-lg px-4 py-3 mb-6 border-l-4 border-secondary">
+                  <p className="text-sm font-semibold text-secondary">
+                    "Agora consigo focar no que realmente importa: ensinar. O sistema cuida do resto."
+                  </p>
+                </div>
+
+                <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
+                  Pilar vendia mentorias mas ficava sobrecarregada fazendo o trabalho
+                  dos alunos. Depois da implementação, montou uma operação completa
+                  com IA do zero.
+                </p>
+
+                <ul className="space-y-3 flex-1">
+                  {[
+                    "Estruturou o time comercial inteiro com processos automatizados por IA",
+                    "Planejou o ano completo de produtos, lançamentos e conteúdo",
+                    "Aprendeu a usar agentes autônomos para comandar sua equipe",
+                    "Passa a planejar e entregar mentorias com seu segundo cérebro",
+                    "15h economizadas por semana | 5x mais conteúdo produzido",
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3 text-sm text-foreground">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </FadeIn>
+
           </div>
         </div>
       </section>
